@@ -157,6 +157,16 @@
     animation: introIn .45s .15s cubic-bezier(.2,.9,.3,1) both;
   }
   .intro-note .blink { opacity: .85; animation: blinkSoft 1.8s ease-in-out infinite; }
+  @media (max-width: 500px) {
+    /* 휴대폰: 말풍선 전체를 80% 크기로 */
+    .intro-bubble {
+      max-width: 80%;
+      padding: 14px 19px 15px;
+      border-radius: 19px 19px 19px 6px;
+      font-size: 14px;
+    }
+    .intro-bubble::after { left: -6px; width: 14px; height: 14px; }
+  }
   @keyframes introIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @keyframes blinkSoft { 50% { opacity: .4; } }
 
