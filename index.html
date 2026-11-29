@@ -510,10 +510,8 @@
   .thumb .heart { position: absolute; right: 5px; bottom: 3px; font-size: 13px; color: #ff6b8a; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   .thumb .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 7px; font-size: 11.5px; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
   .art { position: absolute; inset: 0; }
-  .art.booth { background: #f3efe6; display: grid; grid-template-rows: repeat(4, 1fr); gap: 4%; padding: 7% 30%; }
-  .art.booth i { display: block; border-radius: 2px; background: linear-gradient(160deg, #3b3036, #1a1518); position: relative; overflow: hidden; }
-  .art.booth i::before { content: ""; position: absolute; left: 18%; top: 28%; width: 28%; height: 52%; border-radius: 50% 50% 40% 40%; background: #a8262c; }
-  .art.booth i::after { content: ""; position: absolute; right: 16%; top: 26%; width: 28%; height: 54%; border-radius: 50% 50% 40% 40%; background: #2a2226; box-shadow: inset 0 0 0 2px #4a3e44; }
+  .art.booth { background: #0b0b0d url("images/photobooth.jpg") center 18% / cover no-repeat; }
+  .viewer .frame .art.booth { background-size: contain; background-position: center; background-color: transparent; }
   .art.selfie { background:
       radial-gradient(circle at 38% 42%, #c9343b 0 16%, transparent 17%),
       radial-gradient(circle at 38% 58%, #d9b9a3 0 17%, transparent 18%),
@@ -810,7 +808,7 @@
         <h1 id="galleryTitle">카메라 롤</h1>
       </div>
       <div class="tabs" id="galleryTabs">
-        <button class="tap on" data-gtab="roll" type="button">카메라 롤 342</button>
+        <button class="tap on" data-gtab="roll" type="button">카메라 롤 4</button>
         <button class="tap" data-gtab="fav" type="button">즐겨찾기 ♥ 4</button>
       </div>
       <div class="body" id="galleryBody" style="padding:6px"></div>
@@ -995,12 +993,12 @@
     { kind: "cake", title: "생일 수제 케이크", desc: "울퉁불퉁한 생일 수제 케이크 사진." }
   ];
   function art(kind, style) {
-    var inner = kind === "booth" ? "<i></i><i></i><i></i><i></i>" : "";
+    var inner = "";
     return '<span class="art ' + kind + '"' + (style ? ' style="' + style + '"' : "") + '>' + inner + '</span>';
   }
-  var ROLL_TOTAL = 342;
-  /* 카메라 롤 안에서 즐겨찾기 사진이 놓인 자리 (최신순 인덱스) */
-  var FAV_IN_ROLL = { 3: 3, 11: 1, 27: 2, 58: 0 };
+  var ROLL_TOTAL = 4;
+  /* 카메라 롤 표시 순서 (최신순, FAVS 인덱스) */
+  var ROLL_ORDER = [3, 1, 2, 0];
 
   var MEMOS = [
     { title: "제목 없음",
@@ -1173,15 +1171,11 @@
     $("galleryTitle").textContent = galleryTab === "roll" ? "카메라 롤" : "즐겨찾기";
     var h = "";
     if (galleryTab === "roll") {
-      h += '<div class="small muted" style="padding:8px 8px 10px">분류 없음 · 총 342장 · 최근 반년간 사진만 남아 있음</div><div class="grid">';
-      for (var i = 0; i < ROLL_TOTAL; i++) {
-        if (FAV_IN_ROLL.hasOwnProperty(i)) {
-          var f = FAVS[FAV_IN_ROLL[i]];
-          h += '<button class="thumb tap" type="button" data-photo="fav:' + FAV_IN_ROLL[i] + '" aria-label="' + esc(f.title) + '">' + art(f.kind) + '<span class="heart">♥</span></button>';
-        } else {
-          h += '<button class="thumb tap" type="button" data-photo="roll:' + i + '" aria-label="사진 ' + (i + 1) + '" style="background:' + thumbBg(i) + '"></button>';
-        }
-      }
+      h += '<div class="small muted" style="padding:8px 8px 10px">분류 없음 · ' + ROLL_ORDER.length + '장</div><div class="grid">';
+      ROLL_ORDER.forEach(function (k) {
+        var f = FAVS[k];
+        h += '<button class="thumb tap" type="button" data-photo="fav:' + k + '" aria-label="' + esc(f.title) + '">' + art(f.kind) + '<span class="heart">♥</span></button>';
+      });
       h += "</div>";
     } else {
       h += '<div class="small muted" style="padding:8px 8px 10px">♥ 4장</div><div class="grid fav">';
