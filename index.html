@@ -922,6 +922,7 @@
           <h2>月亮代表我的心</h2>
           <p>등려군 · 월량대표아적심</p>
         </div>
+        <audio id="song" src="audio/TMRMH.m4a" preload="metadata"></audio>
         <div class="progress"><i id="musicBar"></i></div>
         <div class="ptime"><span id="musicTime">0:00</span><span id="musicState">일시정지</span></div>
         <div class="controls">
@@ -1486,7 +1487,6 @@
     if (cur.id === "home") { scrollHome(0); return; }
     stack = [{ id: "home" }];
     show(stack[0], "back");
-    stopMusic();
   }
 
   function lockPhone() {
@@ -1553,24 +1553,41 @@
   }, { passive: true });
 
   /* ================= 음악 / 음성 ================= */
-  var musicTimer = null, musicSec = 0, playing = false;
+  var song = $("song"), playing = false;
+  function fmtTime(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var s = t % 60;
+    return Math.floor(t / 60) + ":" + (s < 10 ? "0" : "") + s;
+  }
   function paintMusic() {
-    var m = Math.floor(musicSec / 60), s = musicSec % 60;
-    $("musicTime").textContent = m + ":" + (s < 10 ? "0" : "") + s;
-    $("musicBar").style.width = Math.min(100, musicSec / 210 * 100) + "%";
-    $("musicState").textContent = playing ? "재생 중" : "일시정지";
+    var cur = song ? song.currentTime : 0;
+    var dur = song && isFinite(song.duration) ? song.duration : 0;
+    $("musicTime").textContent = fmtTime(cur);
+    $("musicBar").style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + "%";
+    $("musicState").textContent = dur ? fmtTime(dur) : (playing ? "재생 중" : "일시정지");
     $("musicBtn").innerHTML = playing
       ? '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
       : '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
     $("musicBtn").setAttribute("aria-label", playing ? "일시정지" : "재생");
   }
   function startMusic() {
+    if (!song) return;
     playing = true;
-    clearInterval(musicTimer);
-    musicTimer = setInterval(function () { musicSec = (musicSec + 1) % 211; paintMusic(); }, 1000);
     paintMusic();
+    var pr = song.play();
+    if (pr && pr.catch) pr.catch(function () { playing = false; paintMusic(); toast("음원을 재생할 수 없습니다."); });
   }
-  function stopMusic() { playing = false; clearInterval(musicTimer); try { paintMusic(); } catch (e) {} }
+  function stopMusic() {
+    playing = false;
+    try { if (song) song.pause(); paintMusic(); } catch (e) {}
+  }
+  if (song) {
+    song.addEventListener("timeupdate", paintMusic);
+    song.addEventListener("loadedmetadata", paintMusic);
+    song.addEventListener("play", function () { playing = true; paintMusic(); });
+    song.addEventListener("pause", function () { playing = false; paintMusic(); });
+    song.addEventListener("ended", function () { playing = false; song.currentTime = 0; paintMusic(); });
+  }
 
   var voiceTimer = null;
   function playVoice(idx, btn) {
@@ -1601,7 +1618,7 @@
         case "lock": lockPhone(); break;
         case "show-pin": showPin(); break;
         case "music-toggle": if (playing) stopMusic(); else startMusic(); break;
-        case "music-restart": musicSec = 0; paintMusic(); break;
+        case "music-restart": if (song) song.currentTime = 0; paintMusic(); break;
         case "voice": playVoice(d.idx, el); break;
       }
       return;
