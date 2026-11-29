@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AEGIS PRO — 린쉬한</title>
+<link rel="preload" href="fonts/WantedSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Wanted Sans"; src: url("fonts/WantedSans-Regular.woff2") format("woff2"); font-weight: 100 400; font-display: swap; }
+  @font-face { font-family: "Wanted Sans"; src: url("fonts/WantedSans-Medium.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+  @font-face { font-family: "Wanted Sans"; src: url("fonts/WantedSans-Bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
   :root {
     --bg: #0a0a0c;
     --panel: #141418;
@@ -26,7 +30,7 @@
   body {
     background: #050506;
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-family: "Wanted Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
