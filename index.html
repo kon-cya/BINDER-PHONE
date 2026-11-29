@@ -212,6 +212,12 @@
   .row .meta { flex: none; font-size: 12px; color: var(--muted); text-align: right; }
   .avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 16px; background: #2b2b33; color: #cfcad3; }
   .avatar.dog { background: radial-gradient(circle at 50% 35%, #e24a4f, #7c1419); color: #fff; }
+  /* 잭스 저장 프로필 사진 */
+  .avatar.dog, .msg .av.dog, .big-avatar.dog {
+    background: #2b2b33 url("images/jax-profile.jpg") center / cover no-repeat !important;
+    color: transparent !important;
+    font-size: 0 !important;
+  }
   .avatar.gray { background: #3a3a42; color: #8d8893; }
   .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; background: var(--red-soft); color: #ef8a8f; }
   .pill.blue { background: rgba(126,166,217,.14); color: var(--blue); }
