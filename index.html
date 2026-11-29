@@ -117,6 +117,49 @@
     .strap { display: none; }
   }
 
+  /* ---------- 첫 화면 말풍선 ---------- */
+  .device { opacity: 0; visibility: hidden; transform: scale(.94) translateY(18px); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.9,.3,1), visibility 0s linear .35s; }
+  body.ready .device { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s cubic-bezier(.2,.9,.3,1), visibility 0s; }
+  .intro {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 34px; padding: 24px 16px;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  body.ready .intro { opacity: 0; visibility: hidden; pointer-events: none; }
+  .intro-bubble {
+    position: relative;
+    max-width: min(440px, 100%);
+    padding: 18px 24px 19px;
+    border-radius: 24px 24px 24px 8px;
+    background: var(--red);
+    color: #fff;
+    font-size: clamp(17px, 4.6vw, 20px);
+    font-weight: 500;
+    line-height: 1.55;
+    text-align: left;
+    word-break: keep-all;
+    box-shadow: 0 14px 40px rgba(0,0,0,.45);
+    animation: introIn .45s cubic-bezier(.2,.9,.3,1) both;
+  }
+  .intro-bubble::after {
+    content: ""; position: absolute; left: -7px; bottom: 0;
+    width: 18px; height: 18px; background: var(--red);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  .intro-bubble:hover { filter: brightness(1.08); }
+  .intro-bubble:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .intro-note {
+    color: #fff; text-align: center;
+    font-size: 14px; line-height: 1.8;
+    text-shadow: 0 1px 6px rgba(0,0,0,.6);
+    pointer-events: none;
+    animation: introIn .45s .15s cubic-bezier(.2,.9,.3,1) both;
+  }
+  .intro-note .blink { opacity: .85; animation: blinkSoft 1.8s ease-in-out infinite; }
+  @keyframes introIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes blinkSoft { 50% { opacity: .4; } }
+
   /* ---------- 상태 표시줄 ---------- */
   .statusbar {
     position: absolute;
@@ -636,6 +679,7 @@
     .keypad { grid-template-columns: repeat(3, minmax(58px, 66px)); gap: 10px 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .intro-bubble, .intro-note, .intro-note .blink { animation: none; }
     .screen, .screen.active { transition: opacity .15s ease, visibility 0s; transform: none !important; }
     .radar::before, .radar .blip, .gauge i { animation: none; }
   }
@@ -643,7 +687,12 @@
 </head>
 <body>
 
-<div class="device">
+<div class="intro" id="intro">
+  <button class="intro-bubble tap" id="introBubble" type="button">야, 샤오잭스. 남의 핸드폰 훔쳐보지 말랬지.</button>
+  <p class="intro-note">※접근 비밀번호: 0623<br><span class="blink">말풍선을 클릭/터치하세요</span></p>
+</div>
+
+<div class="device" id="device">
   <div class="strap" aria-hidden="true"></div>
   <div class="phone on-lock" id="phone">
 
@@ -1616,6 +1665,13 @@
     $("sbBatFill").style.width = "calc(" + BATTERY + "% - 3px)";
   } catch (e) {}
   try { paintMusic(); } catch (e) {}
+
+  /* ================= 첫 화면 말풍선 → 단말기 ================= */
+  var introBubble = $("introBubble");
+  introBubble.addEventListener("click", function () {
+    if (document.body.classList.contains("ready")) return;
+    document.body.classList.add("ready");
+  });
 })();
 </script>
 </body>
