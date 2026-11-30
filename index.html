@@ -25,6 +25,7 @@
     --red-soft: rgba(184, 40, 47, .16);
     --blue: #7ea6d9;
     --gold: #d8b46a;
+    --point: #3A6EA5;
     --radius: 18px;
     --sb: 40px;
     --nav: 52px;
@@ -567,6 +568,40 @@
   }
   .composer .field { flex: 1; min-width: 0; min-height: 44px; border-radius: 22px; background: #1d1c22; padding: 0 16px; display: flex; align-items: center; color: var(--muted); font-size: 14px; text-align: left; }
 
+  /* ---------- 메신저 (친구·채팅) ---------- */
+  .mtabs { flex: none; display: flex; border-bottom: 1px solid var(--line); }
+  .mtabs button { flex: 1; min-height: 46px; font-size: 15px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
+  .mtabs button.on { color: var(--text); border-bottom-color: var(--point); }
+  .music-chip { flex: none; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(58,110,165,.55); color: #a8c6e8; }
+  .chat-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 11.5px; color: var(--muted); }
+  .avatar.ch { border-radius: 15px; }
+  .big-avatar.gray { background: #3a3a42; color: #8d8893; }
+  .msg.me .bubble { background: var(--point); }
+  .tl { color: #a39dab; font-size: .86em; }
+  .msg.me .tl { color: rgba(255,255,255,.78); }
+  .sys { align-self: center; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.05); padding: 6px 12px; border-radius: 999px; margin: 4px 0; text-align: center; }
+  .unread { color: #f2c94c; font-weight: 700; margin-right: 3px; }
+  .photo-card { width: 200px; max-width: 100%; min-height: 112px; border-radius: 16px; background: linear-gradient(160deg, #2a3442, #181d25); display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 12px; text-align: left; font-size: 13px; line-height: 1.4; color: #d7dde6; }
+  .photo-card svg { opacity: .7; }
+  .emo { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .msg.me .emo { align-items: flex-end; }
+  .emo-ico { font-size: 46px; line-height: 1; }
+  .emo-cap { font-size: 11px; color: var(--muted); }
+  .xfer { min-width: 170px; border-radius: 16px; padding: 12px 14px; background: #e9c46a; color: #2a2207; display: grid; gap: 2px; }
+  .xfer b { font-size: 17px; }
+  .xfer span { font-size: 12px; opacity: .8; }
+  .alert-card { width: min(270px, 100%); background: #15171c; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .ac-title { padding: 12px 14px 4px; font-weight: 700; font-size: 14px; }
+  .ac-body { padding: 0 14px 12px; font-size: 13px; color: #c7c2cc; line-height: 1.5; overflow-wrap: anywhere; }
+  .ac-btn { display: block; width: 100%; min-height: 44px; border-top: 1px solid var(--line); font-size: 13px; color: #a8c6e8; }
+  .fp { text-align: center; padding: 10px 6px 4px; }
+  .fp .big-avatar { width: 104px; height: 104px; font-size: 36px; color: #fff; }
+  .fp-name { font-size: 21px; font-weight: 700; }
+  .fp-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .fp-status { margin: 16px auto 0; max-width: 300px; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+  .fp-music { display: inline-flex; margin-top: 12px; max-width: 100%; }
+  .fp-music .music-chip { max-width: 100%; font-size: 12.5px; padding: 6px 12px; }
+
   /* ---------- 사진첩 ---------- */
   .tabs { flex: none; display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
   .tabs button { flex: 1; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -846,9 +881,21 @@
     <section class="screen" id="messenger" aria-label="메신저">
       <div class="appbar">
         <button class="icon-btn tap" data-act="back" type="button" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <h1>채팅</h1>
+        <h1 id="msgTitle">친구</h1>
+      </div>
+      <div class="mtabs" id="mtabs">
+        <button class="tap on" data-mtab="friends" type="button">친구</button>
+        <button class="tap" data-mtab="chats" type="button">채팅</button>
       </div>
       <div class="body" id="chatList"></div>
+    </section>
+
+    <section class="screen" id="friend" aria-label="프로필">
+      <div class="appbar">
+        <button class="icon-btn tap" data-act="back" type="button" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h1>프로필</h1>
+      </div>
+      <div class="body" id="friendBody"></div>
     </section>
 
     <section class="screen" id="chat" aria-label="대화방">
@@ -859,7 +906,7 @@
       <div class="body" id="chatBody"></div>
       <div class="composer">
         <button class="field tap" data-toast="보안 단말기 열람 모드 — 메시지를 보낼 수 없습니다." type="button">메시지 입력</button>
-        <button class="icon-btn tap" data-toast="보안 단말기 열람 모드 — 메시지를 보낼 수 없습니다." type="button" aria-label="보내기" style="background:var(--red);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
+        <button class="icon-btn tap" data-toast="보안 단말기 열람 모드 — 메시지를 보낼 수 없습니다." type="button" aria-label="보내기" style="background:var(--point);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
       </div>
     </section>
 
@@ -1001,6 +1048,7 @@
   </div>
 </div>
 
+<script type="application/json" id="msgData">{"me": {"key": "me", "real": "린쉬한", "display": "린쉬한", "rel": "내 프로필", "status": "금연 89일째. 말 걸 거면 단 거 들고 와.", "music": "有點甜 - 汪蘇瀧, BY2"}, "partner": {"key": "partner", "real": "잭스", "display": "내 똥개 🐶", "rel": "즐겨찾기", "status": "린쉬한 거 ⛓️🐶 건들면 물어요", "music": "月亮代表我的心 - 鄧麗君"}, "friends": [{"real": "린정원", "rel": "가족(아버지)", "display": "老爸 🔪", "status": "有空回家吃飯", "music": "甜蜜蜜 - 鄧麗君", "key": "f0"}, {"real": "김대철", "rel": "베스탈 팀원", "display": "마운틴", "status": "업무 연락 외 응답이 지연될 수 있습니다.", "music": "", "key": "f1"}, {"real": "강아현", "rel": "베스탈 팀원", "display": "개새끼 2호", "status": "고기 먹고싶음 배고픔", "music": "삐삐 - 아이유", "key": "f2"}, {"real": "아이 토오루", "rel": "베스탈 팀원", "display": "센터", "status": "오늘도 반짝반짝 응원해주세요♪", "music": "アイドル - YOASOBI", "key": "f3"}, {"real": "백 윤", "rel": "이사회 상관", "display": "코스모스 (보고서는 내일)", "status": "", "music": "", "key": "f4"}, {"real": "일라이 시어", "rel": "지인(마운틴 애인)", "display": "에고", "status": "나를 본 오늘을 영광으로 알아", "music": "Vogue - Madonna", "key": "f5"}, {"real": "서도혁", "rel": "올림피안 지인", "display": "베인", "status": "", "music": "", "key": "f6"}, {"real": "데이비드 하트", "rel": "올림피안 팀장", "display": "똥개 직속 상관", "status": "On standby.", "music": "", "key": "f7"}, {"real": "陳志慶", "rel": "타이베이 고향 친구", "display": "阿慶 오토바이", "status": "肉舖隔壁的那個", "music": "", "key": "f8"}], "channels": [{"name": "테미스페이", "type": "간편결제", "room": "r9"}, {"name": "한빛체크카드", "type": "카드 결제", "room": "r10"}, {"name": "몽땅빠른배송", "type": "배송", "room": "r11"}, {"name": "달콤창고 디저트몰", "type": "혜택 광고", "room": "r12"}, {"name": "레더하우스 가죽공방", "type": "혜택 광고", "room": "r13"}, {"name": "칼잡이마켓 정육도구", "type": "혜택 광고", "room": "r14"}, {"name": "사내상점 고객센터", "type": "고객센터", "room": "r15"}, {"name": "THEMIS 보안인증", "type": "예약·인증", "room": "r16"}], "point": "#3A6EA5", "start": "2036.01.22", "today": "01.28", "rooms": [{"name": "나와의 채팅", "type": "self", "section": "us", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "23:10", "who": "나", "kind": "text", "text": "똥개 왼팔 실밥 28일. 소독약 새로 사기"}]}, {"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "00:32", "who": "나", "kind": "text", "text": "칭찬쿠폰 8개. 10개 되면 뭐 해달라 할지 미리 물어보지 말 것 (뻔함)"}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "14:05", "who": "나", "kind": "text", "text": "초코과자 재고 1박스. 달콤창고 주문"}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "22:48", "who": "나", "kind": "text", "text": "빨간 슬리퍼 290 / 고무장화 290 / 명찰 小傑 금색 실로"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "01:15", "who": "나", "kind": "text", "text": "老爸한테 설에 전화. 같이 가는 사람 있다고는 아직 말하지 말기"}, {"t": "16:30", "who": "나", "kind": "text", "text": "F구역 B급. 별거 아님. 별거 아님"}]}], "id": "r0", "sort": "01.28 16:30", "lastMd": "01.28", "lastT": "16:30", "preview": "F구역 B급. 별거 아님. 별거 아님", "count": 6}, {"name": "내 똥개 🐶", "type": "dm", "section": "us", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "07:02", "who": "잭스", "kind": "text", "text": "린쉬한 좋은아침!!!"}, {"t": "07:02", "who": "잭스", "kind": "text", "text": "나 벌써 훈련장 왔다 ㅎㅎ"}, {"t": "07:05", "who": "린쉬한", "kind": "text", "text": "팔 붕대 젖으면 죽는다"}, {"t": "07:05", "who": "린쉬한", "kind": "text", "text": "오른손만 써"}, {"t": "07:06", "who": "잭스", "kind": "emoji", "text": "경례하는 강아지"}, {"t": "12:31", "who": "잭스", "kind": "photo", "text": "구내식당 갈비찜 두 그릇"}, {"t": "12:31", "who": "잭스", "kind": "text", "text": "린쉬한 것도 받아놨어"}, {"t": "12:40", "who": "린쉬한", "kind": "text", "text": "갈비 내 거 손대지 마 好嗎"}, {"t": "21:47", "who": "린쉬한", "kind": "text", "text": "13분 남았다"}]}, {"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "08:15", "who": "린쉬한", "kind": "text", "text": "일어나 똥개"}, {"t": "08:15", "who": "린쉬한", "kind": "text", "text": "문 앞에 토스트 놔뒀음"}, {"t": "08:20", "who": "잭스", "kind": "text", "text": "린쉬한이 만든 거야?? 계란 두 개다!!"}, {"t": "08:21", "who": "린쉬한", "kind": "text", "text": "대철이 계란 남는다길래"}, {"t": "08:21", "who": "잭스", "kind": "text", "text": "거짓말 대철 계란 안먹는다고 했는데"}, {"t": "08:22", "who": "린쉬한", "kind": "text", "text": "닥치고 먹어"}, {"t": "15:48", "who": "잭스", "kind": "text", "text": "임무끝 다친데없음!"}, {"t": "15:48", "who": "잭스", "kind": "photo", "text": "왼팔 붕대 멀쩡한 거 인증"}, {"t": "15:50", "who": "린쉬한", "kind": "text", "text": "보고서 다섯 줄. 그다음 푸딩"}]}, {"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "10:03", "who": "잭스", "kind": "text", "text": "린쉬한 금연 몇일째??"}, {"t": "10:05", "who": "린쉬한", "kind": "text", "text": "91일"}, {"t": "10:05", "who": "잭스", "kind": "text", "text": "대단하다!!!! 칭찬쿠폰 줄게"}, {"t": "10:06", "who": "린쉬한", "kind": "text", "text": "네가 왜 줘 그건 내가 주는 거야"}, {"t": "10:06", "who": "잭스", "kind": "text", "text": "그럼 나도 하나 줘"}, {"t": "10:08", "who": "린쉬한", "kind": "text", "text": "7개에서 8개. 됐냐"}, {"t": "10:08", "who": "잭스", "kind": "emoji", "text": "꼬리 흔들며 빙글빙글 도는 강아지"}, {"t": "19:30", "kind": "sys", "label": "통화", "text": "보이스톡 22분"}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "13:12", "who": "잭스", "kind": "text", "text": "린쉬한 지금 뭐해"}, {"t": "13:15", "who": "린쉬한", "kind": "text", "text": "결재 14건"}, {"t": "13:15", "who": "린쉬한", "kind": "text", "text": "코스모스가 또 보냄"}, {"t": "13:16", "who": "잭스", "kind": "text", "text": "내가 도와줄까?? 나 글씨 이제 예쁘다"}, {"t": "13:18", "who": "린쉬한", "kind": "text", "text": "너 오면 3건 더 늘어"}, {"t": "13:19", "who": "잭스", "kind": "emoji", "text": "시무룩하게 귀 접은 강아지"}, {"t": "13:20", "who": "린쉬한", "kind": "text", "text": "푸딩 사 오면 소파는 허락함"}, {"t": "13:20", "who": "잭스", "kind": "text", "text": "지금감!!!!!"}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "02:41", "who": "린쉬한", "kind": "text", "text": "야간 호출. 먼저 자"}, {"t": "02:42", "who": "잭스", "kind": "text", "text": "기다릴래"}, {"t": "02:42", "who": "린쉬한", "kind": "text", "text": "자라고 했다"}, {"t": "02:43", "who": "잭스", "kind": "text", "text": "린쉬한 이불 데워놓을게 ㅎㅎ"}, {"t": "05:58", "who": "린쉬한", "kind": "text", "text": "왔다"}, {"t": "05:58", "who": "린쉬한", "kind": "text", "text": "진짜 따뜻하네"}, {"t": "06:10", "who": "잭스", "kind": "text", "text": "쿨쿨 (잠꼬대로 보냄)"}, {"t": "06:10", "who": "잭스", "kind": "text", "text": "푸딩"}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "11:24", "who": "잭스", "kind": "photo", "text": "사내상점 빨간 슬리퍼"}, {"t": "11:24", "who": "잭스", "kind": "text", "text": "이거 린쉬한이 찾던거야??"}, {"t": "11:26", "who": "린쉬한", "kind": "text", "text": "누가 알려줬어"}, {"t": "11:26", "who": "잭스", "kind": "text", "text": "게시판에 다 나와있던데"}, {"t": "11:27", "who": "린쉬한", "kind": "text", "text": "你這笨狗為什麼什麼都看 (이 멍청한 개는 왜 그런 것까지 다 보냐)"}, {"t": "11:28", "who": "잭스", "kind": "text", "text": "290 맞아? 나 신어볼래"}, {"t": "11:30", "who": "린쉬한", "kind": "text", "text": "이따 방에서. 장화도 같이 신겨볼 거다"}, {"t": "18:02", "who": "잭스", "kind": "text", "text": "오늘 파인애플 나왔다 ㅋㅋㅋㅋ"}, {"t": "18:03", "who": "린쉬한", "kind": "text", "text": "먹지 마"}, {"t": "18:03", "who": "린쉬한", "kind": "text", "text": "아니 먹어도 되는데 웃지 마"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "07:40", "who": "린쉬한", "kind": "text", "text": "오늘 실밥 뽑는 날"}, {"t": "07:41", "who": "잭스", "kind": "text", "text": "린쉬한이 뽑아줄거야??"}, {"t": "07:41", "who": "린쉬한", "kind": "text", "text": "내가 꿰맸으니까 내가 뽑아"}, {"t": "07:42", "who": "잭스", "kind": "text", "text": "아프면 뽀뽀해줘"}, {"t": "07:45", "who": "린쉬한", "kind": "text", "text": "안 아프게 할 거니까 엄살 부리지 마"}, {"t": "16:20", "who": "잭스", "kind": "text", "text": "베인이랑 F구역 출동! 금방 올게"}, {"t": "16:21", "who": "린쉬한", "kind": "text", "text": "호출기 확인했냐"}, {"t": "16:21", "who": "잭스", "kind": "text", "text": "했어!! 사진 보내줄까"}, {"t": "16:22", "who": "린쉬한", "unread": true, "kind": "text", "text": "됐어. 살아서 와. 저녁 갈비 해놨다"}]}], "id": "jax", "friend": "partner", "sort": "01.28 16:22", "lastMd": "01.28", "lastT": "16:22", "preview": "됐어. 살아서 와. 저녁 갈비 해놨다", "count": 61}, {"name": "똥개 통금 관리", "type": "group", "section": "work", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "21:52", "who": "마운틴", "kind": "text", "text": "데이모스 님 레지던스 출입 기록 없음. 통금 8분 전입니다."}, {"t": "21:53", "who": "베인", "kind": "text", "text": "꼬맹이 지금 편의점에서 푸딩 고르는 중"}, {"t": "21:53", "who": "베인", "kind": "photo", "text": "푸딩 앞에서 쭈그려 앉은 데이모스"}, {"t": "21:54", "who": "린쉬한", "kind": "text", "text": "3분 준다고 전해"}, {"t": "21:58", "who": "마운틴", "kind": "text", "text": "출입 확인. 통금 2분 전 도착입니다."}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "02:45", "who": "린쉬한", "kind": "text", "text": "야간 호출 나감. 똥개 방에서 안 나오는지 봐"}, {"t": "02:46", "who": "마운틴", "kind": "text", "text": "확인했습니다. 현재 바인더 님 침대에서 대기 중입니다."}, {"t": "02:47", "who": "린쉬한", "kind": "text", "text": "…그건 왜 아는데"}, {"t": "02:47", "who": "마운틴", "kind": "text", "text": "출입 기록입니다."}, {"t": "02:48", "who": "베인", "kind": "text", "text": "ㅋㅋㅋ"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "16:18", "who": "베인", "kind": "text", "text": "F구역 B급. 꼬맹이 데려간다"}, {"t": "16:19", "who": "린쉬한", "kind": "text", "text": "왼팔 오늘 실밥 뽑았어. 왼쪽으로 받게 하지 마"}, {"t": "16:19", "who": "린쉬한", "kind": "text", "text": "호출기 확인했고"}, {"t": "16:20", "who": "베인", "kind": "text", "text": "알아서 해. 애 아니잖아"}, {"t": "16:21", "who": "린쉬한", "kind": "text", "text": "내 눈엔 애야 好嗎 (알겠냐)"}, {"t": "16:22", "who": "마운틴", "kind": "text", "text": "복귀 예정 18시 10분입니다."}]}], "members": ["린쉬한", "김대철", "서도혁"], "id": "r6", "sort": "01.28 16:22", "lastMd": "01.28", "lastT": "16:22", "preview": "마운틴: 복귀 예정 18시 10분입니다.", "count": 16}, {"name": "베스탈 🔥", "type": "group", "section": "people", "days": [{"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "12:10", "who": "개새끼 2호", "kind": "text", "text": "고기 먹을사람!!!!"}, {"t": "12:10", "who": "개새끼 2호", "kind": "photo", "text": "구내식당 삼겹살 특식"}, {"t": "12:11", "who": "마운틴", "kind": "text", "text": "수신 확인."}, {"t": "12:12", "who": "센터", "kind": "text", "text": "저 오늘 다이어트 중이에요 ㅠㅠ 맛있게 드세요♡"}, {"t": "12:15", "who": "개새끼 2호", "kind": "text", "text": "쉬한은?? 데모스랑 옴??"}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "03:02", "who": "마운틴", "kind": "text", "text": "야간 호출 처리 완료. 바인더 님 복귀 확인."}, {"t": "03:05", "who": "센터", "kind": "text", "text": "다들 고생하셨어요♪ (이모티콘) 손하트 하는 토끼"}, {"t": "06:50", "who": "개새끼 2호", "kind": "text", "text": "쉬한 방에서 코고는소리남 크게"}, {"t": "06:51", "who": "린쉬한", "kind": "text", "text": "그거 나 아니다"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "10:30", "who": "센터", "kind": "text", "text": "설날 단체사진 SNS 올릴게요! 다들 13시 라운지요♪"}, {"t": "10:31", "who": "개새끼 2호", "kind": "text", "text": "떡국 있음??"}, {"t": "10:32", "who": "마운틴", "kind": "text", "text": "떡국 6인분 예약 완료. 데이모스 님 포함입니다."}, {"t": "10:40", "who": "린쉬한", "kind": "text", "text": "7인분으로 바꿔. 그놈 두 그릇 먹어"}]}], "members": ["린쉬한", "김대철", "강아현", "아이 토오루"], "id": "r4", "sort": "01.28 10:40", "lastMd": "01.28", "lastT": "10:40", "preview": "린쉬한: 7인분으로 바꿔. 그놈 두 그릇 먹어", "count": 13}, {"name": "칼잡이마켓 정육도구", "type": "alert", "section": "alert", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "09:00", "kind": "alert", "parts": ["[광고] 대만 장인 발골칼 재입고", "북마크하신 상품이 재입고되었습니다. 한정 20자루", "상품 보기"]}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "20:00", "kind": "alert", "parts": ["[광고] 신규 창업 응원전", "정육 도구 풀세트 견적 무료. 1층 매장 오픈 준비 고객 대상", "견적 받기"]}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "10:30", "kind": "alert", "parts": ["[광고] 설 연휴 숫돌 특가", "#1000/#6000 양면 숫돌 30% 할인", "지금 보기"]}]}], "id": "r14", "sort": "01.28 10:30", "lastMd": "01.28", "lastT": "10:30", "preview": "[광고] 설 연휴 숫돌 특가 · #1000/#6000 양면 숫돌 30% 할인", "count": 3, "ctype": "혜택 광고"}, {"name": "달콤창고 디저트몰", "type": "alert", "section": "alert", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "12:00", "kind": "alert", "parts": ["[광고] 겨울 한정 흑당 푸딩 출시 🍮", "단골 고객님께만! 정기배송 추가 시 15% 할인", "지금 담기"]}]}, {"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "00:40", "kind": "alert", "parts": ["주문 완료", "초코 막대과자 대용량 3박스 · 정기배송 회원가 41,200원", "주문 확인"]}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "19:00", "kind": "alert", "parts": ["[광고] 설맞이 디저트 선물세트", "받는 분 주소만 입력하면 해외 배송까지 OK. 오늘 자정 마감", "구경하기"]}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "10:00", "kind": "alert", "parts": ["[광고] 설날 쿠폰 도착 🧧", "3,000원 쿠폰이 지급되었습니다. 유효기간 7일", "쿠폰함"]}]}], "id": "r12", "sort": "01.28 10:00", "lastMd": "01.28", "lastT": "10:00", "preview": "[광고] 설날 쿠폰 도착 🧧 · 3,000원 쿠폰이 지급되었습니다. 유효기간 7일", "count": 4, "ctype": "혜택 광고"}, {"name": "THEMIS 보안인증", "type": "alert", "section": "alert", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "06:00", "kind": "alert", "parts": ["출입 인증", "30층 VESTAL 관제실 · 인증번호 482***  · 06:00:14", "기록 보기"]}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "02:43", "kind": "alert", "parts": ["긴급 워프 인증", "VESTAL 호출 수신 · 인증 코드 V-30-0126-*** · 02:43:07", "기록 보기"]}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "07:30", "kind": "alert", "parts": ["예약 확정", "의무실 3번 처치실 · 08:30~09:00 · 봉합사 제거(보호자 동행: BINDER)", "예약 보기"]}, {"t": "09:40", "kind": "alert", "parts": ["보안 알림", "이지스 프로 잠금 해제 비밀번호 사용 기간 365일 경과. 변경을 권장합니다.", "나중에"]}]}], "id": "r16", "sort": "01.28 09:40", "lastMd": "01.28", "lastT": "09:40", "preview": "보안 알림 · 이지스 프로 잠금 해제 비밀번호 사용 기간 365일 경과. 변경을 권장합니다.", "count": 4, "ctype": "예약·인증"}, {"name": "林家肉舖", "type": "group", "section": "people", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "06:30", "who": "老爸 🔪", "kind": "text", "text": "今天排骨好 (오늘 갈비 좋다)"}, {"t": "06:31", "who": "阿慶 오토바이", "kind": "text", "text": "叔 幫我留兩斤 (아저씨 저 두 근만 남겨주세요)"}, {"t": "06:31", "who": "老爸 🔪", "kind": "text", "text": "錢先給 (돈 먼저)"}, {"t": "11:02", "who": "린쉬한", "kind": "text", "text": "갈비는 굵은 뼈 쪽으로 썰어놔"}, {"t": "11:03", "who": "老爸 🔪", "kind": "text", "text": "你不在還管店 (가게에 없으면서 참견은)"}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "19:20", "who": "阿慶 오토바이", "kind": "photo", "text": "정육점 간판 새로 칠한 거"}, {"t": "19:21", "who": "阿慶 오토바이", "kind": "text", "text": "我刷的 誇我 (내가 칠했다 칭찬해)"}, {"t": "19:40", "who": "린쉬한", "kind": "text", "text": "글씨 삐뚤어졌다"}, {"t": "19:41", "who": "老爸 🔪", "kind": "text", "text": "序寒說得對 (쉬한 말이 맞다)"}, {"t": "19:41", "who": "阿慶 오토바이", "kind": "emoji", "text": "바닥에 드러누워 우는 오리"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "09:10", "who": "老爸 🔪", "kind": "photo", "text": "설 연휴 휴업 안내문"}, {"t": "09:12", "who": "阿慶 오토바이", "kind": "text", "text": "序寒 明年帶人回來啦 (쉬한아 내년엔 누구 좀 데려와라)"}, {"t": "09:20", "who": "린쉬한", "kind": "text", "text": "冰箱多空一格 (냉장고 한 칸 비워둬)"}, {"t": "09:21", "who": "老爸 🔪", "kind": "text", "text": "為什麼 (왜)"}, {"t": "09:25", "who": "린쉬한", "kind": "text", "text": "많이 먹는 놈이 하나 있어서"}]}], "members": ["린쉬한", "린정원", "陳志慶"], "id": "r3", "sort": "01.28 09:25", "lastMd": "01.28", "lastT": "09:25", "preview": "린쉬한: 많이 먹는 놈이 하나 있어서", "count": 15}, {"name": "한빛체크카드", "type": "alert", "section": "alert", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "23:18", "kind": "alert", "parts": ["승인", "한빛체크(4*7*) 23,500원 일시불", "몽땅빠른배송 · 잔액 확인은 앱에서", "앱 열기"]}]}, {"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "00:40", "kind": "alert", "parts": ["승인", "한빛체크(4*7*) 41,200원 일시불", "달콤창고 디저트몰", "앱 열기"]}]}, {"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "06:12", "kind": "alert", "parts": ["승인", "한빛체크(4*7*) 18,000원 일시불", "테미스 구내식당 야간 특식(조식 2인)", "앱 열기"]}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "08:44", "kind": "alert", "parts": ["해외 입금", "3,600 TWD → 152,280원 환전 입금", "송금인 林*原", "내역 보기"]}]}], "id": "r10", "sort": "01.28 08:44", "lastMd": "01.28", "lastT": "08:44", "preview": "해외 입금 · 3,600 TWD → 152,280원 환전 입금", "count": 4, "ctype": "카드 결제"}, {"name": "老爸 🔪", "type": "dm", "section": "people", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "06:12", "who": "老爸 🔪", "kind": "text", "text": "吃飯了沒 (밥 먹었냐)"}, {"t": "06:12", "who": "老爸 🔪", "kind": "photo", "text": "새벽 경매에서 받아온 돼지 반 마리"}, {"t": "09:40", "who": "린쉬한", "kind": "text", "text": "먹었어. 토스트"}, {"t": "09:41", "who": "老爸 🔪", "kind": "text", "text": "那個不是飯 (그건 밥 아니다)"}, {"t": "09:41", "who": "老爸 🔪", "kind": "text", "text": "韓國冷 衣服多穿 (한국 춥다 옷 많이 입어라)"}, {"t": "09:45", "who": "린쉬한", "kind": "text", "text": "알았어 알았다고"}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "20:03", "who": "老爸 🔪", "kind": "text", "text": "過年回不回來 (설에 오냐 안 오냐)"}, {"t": "20:30", "who": "린쉬한", "kind": "text", "text": "일 때문에 못 가. 영상통화 할게"}, {"t": "20:31", "who": "老爸 🔪", "kind": "text", "text": "又是工作 (또 일이냐)"}, {"t": "20:31", "who": "老爸 🔪", "kind": "transfer", "text": "3,600 TWD"}, {"t": "20:32", "who": "老爸 🔪", "kind": "text", "text": "紅包 買好吃的 (세뱃돈이다 맛있는 거 사 먹어)"}, {"t": "20:35", "who": "린쉬한", "kind": "text", "text": "나 서른다섯이야 아빠"}, {"t": "20:35", "who": "老爸 🔪", "kind": "text", "text": "三十五也是我兒子 (서른다섯이어도 내 아들이다)"}]}, {"md": "01.28", "label": "2036년 1월 28일 월요일", "msgs": [{"t": "08:00", "who": "老爸 🔪", "kind": "text", "text": "新年快樂 (새해 복 많이 받아라)"}, {"t": "08:01", "who": "老爸 🔪", "kind": "text", "text": "有沒有交朋友 (사귀는 사람은 있냐)"}, {"t": "08:15", "who": "린쉬한", "kind": "text", "text": "新年快樂 (새해 복 많이 받아)"}, {"t": "08:15", "who": "린쉬한", "kind": "text", "text": "저녁에 전화할게"}, {"t": "08:16", "who": "老爸 🔪", "kind": "text", "text": "你沒回答 (대답 안 했다)"}, {"t": "08:30", "who": "린쉬한", "kind": "text", "text": "刀磨好了嗎 (칼은 다 갈았어?)"}, {"t": "08:31", "who": "老爸 🔪", "kind": "text", "text": "不要轉移話題 (말 돌리지 마라)"}, {"t": "08:40", "kind": "sys", "label": "통화", "text": "영상통화 31분"}]}], "id": "r1", "friend": "f0", "sort": "01.28 08:40", "lastMd": "01.28", "lastT": "08:40", "preview": "영상통화 31분", "count": 21}, {"name": "몽땅빠른배송", "type": "alert", "section": "alert", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "23:18", "kind": "alert", "parts": ["주문 접수", "의료용 포비돈 소독액 500ml 외 2건(멸균 거즈, 방수 밴드)", "배송 조회"]}]}, {"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "07:02", "kind": "alert", "parts": ["문 앞 배송 완료", "TKH 레지던스 30층 관리실 보관 · 사진 확인 가능", "사진 보기"]}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "22:55", "kind": "alert", "parts": ["주문 접수", "금색 자수실 세트 · 명찰용 무지 패치 3매 · 9,700원", "배송 조회"]}]}], "id": "r11", "sort": "01.27 22:55", "lastMd": "01.27", "lastT": "22:55", "preview": "주문 접수 · 금색 자수실 세트 · 명찰용 무지 패치 3매 · 9,700원", "count": 3, "ctype": "배송"}, {"name": "阿慶 오토바이", "type": "dm", "section": "people", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "23:14", "who": "阿慶 오토바이", "kind": "photo", "text": "네가 타던 오토바이 아직 우리 창고에 있음"}, {"t": "23:14", "who": "阿慶 오토바이", "kind": "text", "text": "賣掉啦? (팔아버릴까?)"}, {"t": "23:20", "who": "린쉬한", "kind": "text", "text": "건들면 죽는다"}, {"t": "23:21", "who": "阿慶 오토바이", "kind": "text", "text": "哈哈哈 還是那個林序寒 (하하하 여전히 그 린쉬한이네)"}]}, {"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "14:02", "who": "阿慶 오토바이", "kind": "text", "text": "聽說你戒菸了?? (너 담배 끊었다며??)"}, {"t": "14:02", "who": "阿慶 오토바이", "kind": "text", "text": "誰逼你的 (누가 시켰냐)"}, {"t": "14:10", "who": "린쉬한", "kind": "text", "text": "내가 끊은 거거든"}, {"t": "14:11", "who": "阿慶 오토바이", "kind": "text", "text": "騙人 你連你爸的話都不聽 (뻥치네 넌 너희 아빠 말도 안 들었잖아)"}, {"t": "14:15", "who": "린쉬한", "kind": "text", "text": "就是我自己決定的 好嗎 (내가 정한 거라니까 알겠냐)"}, {"t": "14:16", "who": "阿慶 오토바이", "kind": "emoji", "text": "의심스럽게 실눈 뜬 고양이"}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "22:40", "who": "阿慶 오토바이", "kind": "text", "text": "隔壁阿姨說你手機桌布是一個紅頭髮的 (옆집 아주머니가 네 폰 배경화면 빨간 머리라던데)"}, {"t": "22:41", "who": "阿慶 오토바이", "kind": "text", "text": "是誰 (누구냐)"}, {"t": "22:41", "who": "린쉬한", "kind": "text", "text": "그 아줌마 언제 내 폰을 봤어"}, {"t": "22:42", "who": "阿慶 오토바이", "kind": "text", "text": "你過年視訊的時候啊 笨蛋 (작년 설 영상통화 때 다 보였다 바보야)"}, {"t": "22:45", "who": "린쉬한", "kind": "text", "text": "우리 집 대형견"}, {"t": "22:45", "who": "阿慶 오토바이", "kind": "text", "text": "狗會穿皮外套喔 (개가 가죽 재킷도 입냐)"}, {"t": "22:50", "who": "린쉬한", "kind": "text", "text": "閉嘴 (닥쳐)"}]}], "id": "r2", "friend": "f8", "sort": "01.27 22:50", "lastMd": "01.27", "lastT": "22:50", "preview": "閉嘴 (닥쳐)", "count": 17}, {"name": "에고", "type": "dm", "section": "work", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "22:10", "who": "에고", "kind": "text", "text": "바인더, 깡통이 예식장 목록에 네 이름 적어놨더라"}, {"t": "22:10", "who": "에고", "kind": "text", "text": "하객 말고 다른 칸에"}, {"t": "22:15", "who": "린쉬한", "kind": "text", "text": "지워"}, {"t": "22:16", "who": "에고", "kind": "text", "text": "내 결혼식인데 내 맘이지"}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "15:30", "who": "에고", "kind": "photo", "text": "다이아 반지 낀 손"}, {"t": "15:30", "who": "에고", "kind": "text", "text": "빛 좀 봐. 오늘 조명 최고야"}, {"t": "15:42", "who": "린쉬한", "kind": "text", "text": "我又不是你的粉絲 (나 네 팬 아니거든)"}, {"t": "15:43", "who": "린쉬한", "kind": "photo", "text": "붉은 실 팔찌랑 약지 잇자국"}, {"t": "15:44", "who": "에고", "kind": "text", "text": "그건 또 왜 자랑하는데"}, {"t": "15:44", "who": "린쉬한", "kind": "text", "text": "네가 먼저 시작했잖아"}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "21:05", "who": "에고", "kind": "text", "text": "오늘 식당에서 데이모스가 빨간 슬리퍼 들고 뛰어가던데"}, {"t": "21:06", "who": "에고", "kind": "text", "text": "너희 둘 진짜 웃겨"}, {"t": "21:10", "who": "린쉬한", "kind": "text", "text": "너희 깡통은 정장 입고 장 보러 가잖아"}, {"t": "21:11", "who": "에고", "kind": "text", "text": "그건 섹시한 거고"}, {"t": "21:12", "who": "린쉬한", "kind": "text", "text": "就是 똑같이 웃긴 거야 (똑같이 웃긴 거라고)"}]}], "id": "r8", "friend": "f5", "sort": "01.27 21:12", "lastMd": "01.27", "lastT": "21:12", "preview": "就是 똑같이 웃긴 거야 (똑같이 웃긴 거라고)", "count": 15}, {"name": "똥개 직속 상관", "type": "dm", "section": "work", "days": [{"md": "01.24", "label": "2036년 1월 24일 목요일", "msgs": [{"t": "08:30", "who": "똥개 직속 상관", "kind": "text", "text": "Bindr. Deimos clocked 4m 51s on G-11."}, {"t": "08:30", "who": "똥개 직속 상관", "kind": "text", "text": "Personal best."}, {"t": "08:35", "who": "린쉬한", "kind": "text", "text": "봤어. 보고서는 내가 받음"}, {"t": "08:36", "who": "똥개 직속 상관", "kind": "text", "text": "Good."}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "17:02", "who": "똥개 직속 상관", "kind": "text", "text": "Left arm. Light duty until the 28th?"}, {"t": "17:05", "who": "린쉬한", "kind": "text", "text": "28일 실밥 뽑음. 그 전엔 오른손만"}, {"t": "17:05", "who": "린쉬한", "kind": "text", "text": "시뮬레이션 최고 난이도 금지"}, {"t": "17:06", "who": "똥개 직속 상관", "kind": "text", "text": "Understood."}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "19:40", "who": "똥개 직속 상관", "kind": "text", "text": "He asked me if guides like red slippers."}, {"t": "19:40", "who": "똥개 직속 상관", "kind": "text", "text": "I said I don't know."}, {"t": "19:44", "who": "린쉬한", "kind": "text", "text": "모른다고 해서 다행이다"}, {"t": "19:45", "who": "똥개 직속 상관", "kind": "text", "text": "Should I know?"}, {"t": "19:45", "who": "린쉬한", "kind": "text", "text": "No."}]}], "id": "r7", "friend": "f7", "sort": "01.27 19:45", "lastMd": "01.27", "lastT": "19:45", "preview": "No.", "count": 13}, {"name": "레더하우스 가죽공방", "type": "alert", "section": "alert", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "18:00", "kind": "alert", "parts": ["[광고] 가죽 재킷 무료 클리닝 이벤트", "2벌 이상 맡기시면 1벌 무료. 커플 재킷 고객 추가 혜택", "예약하기"]}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "11:30", "kind": "alert", "parts": ["[광고] 얼룩·혈흔 특수 세탁 서비스", "현장직 종사자 전용 코스, 소매 수선 포함", "자세히"]}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "16:00", "kind": "alert", "parts": ["수선 완료 안내", "린*한 고객님, 맡기신 재킷 좌측 소매 재봉 완료되었습니다", "찾아가기"]}]}], "id": "r13", "sort": "01.27 16:00", "lastMd": "01.27", "lastT": "16:00", "preview": "수선 완료 안내 · 린*한 고객님, 맡기신 재킷 좌측 소매 재봉 완료되었습니다", "count": 3, "ctype": "혜택 광고"}, {"name": "코스모스 (보고서는 내일)", "type": "dm", "section": "work", "days": [{"md": "01.23", "label": "2036년 1월 23일 수요일", "msgs": [{"t": "09:00", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "쉬한, 좋은 아침이란다"}, {"t": "09:00", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "지난주 K-31 관제 영상에 3초 공백이 있었구나"}, {"t": "09:01", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "그 시간에 무엇을 보았는지 정리해 주겠니?"}, {"t": "11:47", "who": "린쉬한", "kind": "text", "text": "본 거 없음"}, {"t": "11:47", "who": "린쉬한", "kind": "text", "text": "장비 오류겠지"}, {"t": "11:50", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "그렇구나. 기록에는 그렇게 남겨 두렴"}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "13:10", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "결재 14건 올려 두었단다"}, {"t": "13:10", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "오늘 안에 처리해 주면 고맙겠구나"}, {"t": "13:14", "who": "린쉬한", "kind": "text", "text": "내일"}, {"t": "13:14", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "내일도 좋단다"}, {"t": "13:15", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "데이모스 군이 도와주겠다고 하던데, 받아 보렴"}, {"t": "13:16", "who": "린쉬한", "kind": "text", "text": "그놈 오면 3건 더 늘어"}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "10:02", "kind": "sys", "label": "부재중 전화", "text": ""}, {"t": "10:05", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "바쁜가 보구나"}, {"t": "10:05", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "이번 달 긴급 가이딩 31건. 몸은 괜찮니?"}, {"t": "14:30", "who": "린쉬한", "kind": "text", "text": "멀쩡함"}, {"t": "14:31", "who": "린쉬한", "kind": "text", "text": "결재 14건 끝냈음. 확인해"}, {"t": "14:40", "who": "코스모스 (보고서는 내일)", "kind": "text", "text": "고맙단다. 푹 쉬렴"}]}], "id": "r5", "friend": "f4", "sort": "01.27 14:40", "lastMd": "01.27", "lastT": "14:40", "preview": "고맙단다. 푹 쉬렴", "count": 18}, {"name": "사내상점 고객센터", "type": "alert", "section": "alert", "days": [{"md": "01.26", "label": "2036년 1월 26일 토요일", "msgs": [{"t": "14:20", "kind": "alert", "parts": ["문의 접수", "[사이즈] 고무장화 290 재고 있나요? 슬리퍼도 같은 사이즈로.", "문의 보기"]}, {"t": "15:05", "kind": "alert", "parts": ["답변 완료", "안녕하세요 고객님. 두 상품 모두 290 재고 1점씩 남아 있습니다. 문의 내용은 외부에 공개되지 않습니다.", "답변 보기"]}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "12:10", "kind": "alert", "parts": ["문의 접수", "게시판에 내 문의 내용 퍼진 거 어떻게 된 거냐", "문의 보기"]}, {"t": "13:30", "kind": "alert", "parts": ["답변 완료", "확인 결과 당일 매장 직원의 구두 발언으로 확인되어 주의 조치하였습니다. 불편을 드려 죄송합니다.", "답변 보기"]}]}], "id": "r15", "sort": "01.27 13:30", "lastMd": "01.27", "lastT": "13:30", "preview": "답변 완료 · 확인 결과 당일 매장 직원의 구두 발언으로 확인되어 주의 조치하였습니다. 불편을 드려 죄송합니다.", "count": 4, "ctype": "고객센터"}, {"name": "테미스페이", "type": "alert", "section": "alert", "days": [{"md": "01.22", "label": "2036년 1월 22일 화요일", "msgs": [{"t": "21:55", "kind": "alert", "parts": ["결제 완료", "사내 편의점 B1", "왕푸딩 커스터드 x2 · 6,800원 결제되었습니다. 적립 68P", "영수증 보기"]}]}, {"md": "01.25", "label": "2036년 1월 25일 금요일", "msgs": [{"t": "13:22", "kind": "alert", "parts": ["결제 완료", "사내 편의점 B1", "왕푸딩 커스터드 x3 · 초코 막대과자 x2 · 13,400원", "영수증 보기"]}]}, {"md": "01.27", "label": "2036년 1월 27일 일요일", "msgs": [{"t": "11:40", "kind": "alert", "parts": ["결제 완료", "사내상점 생활관", "빨간 PVC 슬리퍼 290 · 8,900원", "영수증 보기"]}, {"t": "11:41", "kind": "alert", "parts": ["결제 완료", "사내상점 생활관", "흰색 고무장화 290 · 32,000원", "영수증 보기"]}]}], "id": "r9", "sort": "01.27 11:41", "lastMd": "01.27", "lastT": "11:41", "preview": "결제 완료 · 사내상점 생활관", "count": 4, "ctype": "간편결제"}]}</script>
 <script>
 (function () {
   "use strict";
@@ -1018,36 +1066,17 @@
       quote: "", note: "보고서 지연 건으로 걸려온 전화. 받지 않았다.", av: "백" }
   ];
 
-  var CHATS = {
-    jax: {
-      name: "내 똥개", pinned: true, av: "똥", dog: true,
-      preview: "[음성메시지 0:04]",
-      messages: [
-        { day: "오늘" },
-        { from: "잭스", text: "린쉬한 오늘 저녁에 왕푸딩 먹자!!" },
-        { from: "잭스", sticker: 5 },
-        { me: true, text: "밥부터 처먹고 말해, 好嗎? 늦으면 국물도 없는 줄 알아." },
-        { from: "잭스", voice: { len: "0:04", text: "\"사랑해 린쉬한! 금방 갈게!\"", plays: 5 } }
-      ]
-    },
-    vestal: {
-      name: "베스탈", members: 4, av: "V",
-      preview: "김대철: 수신 확인",
-      messages: [
-        { day: "오늘" },
-        { from: "강아현", photo: "food" },
-        { from: "강아현", photo: "food f2" },
-        { from: "토오루", text: "❤️❤️❤️" },
-        { from: "김대철", text: "수신 확인" },
-        { from: "강아현", photo: "food f3" },
-        { from: "강아현", photo: "food" },
-        { from: "토오루", text: "💕💕" },
-        { from: "김대철", text: "수신 확인" },
-        { note: "린쉬한 님이 읽었습니다" }
-      ]
-    }
-  };
-  var CHAT_ORDER = ["jax", "vestal"];
+  /* 메신저 데이터 (unread-one 내보내기) */
+  var MSG = JSON.parse(document.getElementById("msgData").textContent);
+  var ROOMS = {};
+  MSG.rooms.forEach(function (r) { ROOMS[r.id] = r; });
+  var FRIENDS = { me: MSG.me, partner: MSG.partner };
+  MSG.friends.forEach(function (f) { FRIENDS[f.key] = f; });
+  var DISP2KEY = {};
+  [MSG.partner].concat(MSG.friends).forEach(function (f) { DISP2KEY[f.display] = f.key; });
+  var SELF_ROOM = null;
+  MSG.rooms.forEach(function (r) { if (r.type === "self") SELF_ROOM = r.id; });
+  var msgTab = "friends";
 
   var FAVS = [
     { kind: "booth", title: "네 컷 사진", desc: "시내 포토부스에서 찍은 네 컷 사진 스캔본." },
@@ -1165,61 +1194,148 @@
     $("callDetailBody").innerHTML = h;
   };
 
+  var AV_COLORS = ["#3A6EA5", "#6b4f8f", "#4a7d6a", "#8a5a3c", "#5d6470", "#7a3b4a", "#3f6f7f"];
+  var ME_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6z"/></svg>';
+  function stripEmoji(str) {
+    try { return String(str).replace(/[\u{1F000}-\u{1FFFF}☀-➿️‍]/gu, "").trim(); }
+    catch (e) { return String(str); }
+  }
+  function avatarFor(label, fkey, cls, extra) {
+    cls = cls || "avatar";
+    if (fkey === "partner") return '<span class="' + cls + ' dog"></span>';
+    if (fkey === "me") return '<span class="' + cls + ' gray">' + ME_SVG + '</span>';
+    var base = stripEmoji(label) || "?";
+    var hsh = 0;
+    for (var i = 0; i < base.length; i++) hsh = (hsh * 31 + base.charCodeAt(i)) >>> 0;
+    return '<span class="' + cls + (extra ? " " + extra : "") + '" style="background:' + AV_COLORS[hsh % AV_COLORS.length] + ';color:#fff">' + esc(base.charAt(0)) + '</span>';
+  }
+  function fmtText(t) {
+    var out = esc(t);
+    if (/[一-鿿]/.test(t)) out = out.replace(/\(([^()]*[가-힣][^()]*)\)/g, '<span class="tl">($1)</span>');
+    return out;
+  }
+  function mdLabel(md) {
+    var p = String(md).split(".");
+    return parseInt(p[0], 10) + "월 " + parseInt(p[1], 10) + "일";
+  }
+  function roomTime(r) { return r.lastMd === MSG.today ? r.lastT : mdLabel(r.lastMd); }
+  function roomFor(fkey) {
+    if (fkey === "me") return SELF_ROOM;
+    for (var i = 0; i < MSG.rooms.length; i++) if (MSG.rooms[i].type === "dm" && MSG.rooms[i].friend === fkey) return MSG.rooms[i].id;
+    return null;
+  }
+  function emoGlyph(d) {
+    if (/강아지/.test(d)) return "🐶";
+    if (/고양이/.test(d)) return "🐱";
+    if (/오리/.test(d)) return "🦆";
+    if (/토끼/.test(d)) return "🐰";
+    return "✨";
+  }
+  function friendRow(f) {
+    return '<button class="row tap" data-friend="' + f.key + '" type="button">' + avatarFor(f.display, f.key) +
+      '<span class="grow"><span class="title" style="display:block">' + esc(f.display) + '</span>' +
+      (f.status ? '<span class="desc" style="display:block">' + esc(f.status) + '</span>' : "") + '</span>' +
+      (f.music ? '<span class="music-chip">♪ ' + esc(f.music) + '</span>' : "") + '</button>';
+  }
+
   R.messenger = function () {
-    var h = '<div class="me-row"><span class="avatar gray"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6z"/></svg></span>' +
-      '<span class="grow" style="min-width:0"><span class="title" style="display:block;font-weight:700">린쉬한</span><span class="desc muted small" style="display:block">상태메시지 없음</span></span>' +
-      '<span class="pill gray">내 프로필</span></div>';
-    CHAT_ORDER.forEach(function (k) {
-      var c = CHATS[k];
-      h += '<button class="row tap" data-chat="' + k + '" type="button">' +
-        '<span class="avatar' + (c.dog ? " dog" : "") + '">' + esc(c.av) + '</span>' +
-        '<span class="grow"><span class="title" style="display:block">' + esc(c.name) +
-        (c.members ? ' <span class="muted" style="font-weight:400">' + c.members + '</span>' : "") +
-        (c.pinned ? '<span class="pin-mark">📌</span>' : "") + '</span>' +
-        '<span class="desc" style="display:block">' + esc(c.preview) + '</span></span>' +
-        '<span class="meta">' + (c.pinned ? "고정" : "") + '</span></button>';
-    });
+    var tabs = $("mtabs").querySelectorAll("[data-mtab]");
+    for (var t = 0; t < tabs.length; t++) tabs[t].classList.toggle("on", tabs[t].getAttribute("data-mtab") === msgTab);
+    $("msgTitle").textContent = msgTab === "friends" ? "친구" : "채팅";
+    var h = "";
+    if (msgTab === "friends") {
+      h += '<div class="me-row" style="padding:4px 0 12px">' + friendRow(MSG.me).replace('class="row tap"', 'class="row tap" style="padding-left:4px"') + '</div>';
+      h += '<div class="section-title">즐겨찾기</div>' + friendRow(MSG.partner);
+      h += '<div class="section-title">친구 ' + MSG.friends.length + '</div>';
+      MSG.friends.forEach(function (f) { h += friendRow(f); });
+      h += '<div class="section-title">채널 ' + MSG.channels.length + '</div>';
+      MSG.channels.forEach(function (c) {
+        h += '<button class="row tap" data-chat="' + c.room + '" type="button">' + avatarFor(c.name, null, "avatar", "ch") +
+          '<span class="grow"><span class="title" style="display:block">' + esc(c.name) + '</span><span class="desc" style="display:block">' + esc(c.type) + '</span></span></button>';
+      });
+    } else {
+      MSG.rooms.forEach(function (r) {
+        var av = r.type === "alert" ? avatarFor(r.name, null, "avatar", "ch")
+          : r.type === "self" ? avatarFor("", "me")
+          : r.type === "dm" ? avatarFor(r.name, r.friend)
+          : avatarFor(r.name, null);
+        h += '<button class="row tap" data-chat="' + r.id + '" type="button">' + av +
+          '<span class="grow"><span class="title" style="display:block">' + esc(r.name) +
+          (r.type === "group" ? ' <span class="muted" style="font-weight:400">' + r.members.length + '</span>' : "") +
+          (r.id === "jax" ? '<span class="pin-mark">📌</span>' : "") +
+          (r.type === "alert" ? ' <span class="pill gray">알림</span>' : "") + '</span>' +
+          '<span class="desc" style="display:block">' + esc(r.preview) + '</span></span>' +
+          '<span class="chat-meta">' + esc(roomTime(r)) + '</span></button>';
+      });
+    }
     $("chatList").innerHTML = h;
   };
 
   R.chat = function (key) {
-    var c = CHATS[key] || CHATS.jax;
-    $("chatTitle").innerHTML = esc(c.name) + (c.members ? ' <span class="sub" style="display:inline">' + c.members + '명</span>' : "");
+    var r = ROOMS[key] || ROOMS.jax;
+    $("chatTitle").innerHTML = esc(r.name) + (r.type === "group" ? ' <span class="sub" style="display:inline">' + r.members.length + '명</span>' : "");
     var h = "";
-    var lastFrom = null;
-    c.messages.forEach(function (m, i) {
-      if (m.day) { h += '<div class="day">' + esc(m.day) + '</div>'; lastFrom = null; return; }
-      if (m.note) { h += '<div class="read-note">' + esc(m.note) + '</div>'; return; }
-      var inner = "";
-      if (m.text) inner = '<div class="bubble">' + esc(m.text) + '</div>';
-      else if (m.sticker) {
-        var s = "";
-        for (var k = 0; k < m.sticker; k++) s += "<span>🐶</span>";
-        inner = '<div class="sticker" aria-label="강아지 하트 스티커 ' + m.sticker + '개">' + s + '</div>';
-      } else if (m.voice) {
-        var bars = "";
-        var hs = [40, 70, 55, 90, 65, 80, 45, 95, 60, 75, 50, 85, 40, 70, 55, 60];
-        for (var b = 0; b < hs.length; b++) bars += '<i style="height:' + hs[b] + '%"></i>';
-        inner = '<div class="bubble"><div class="voice"><button class="play tap" type="button" data-act="voice" data-idx="' + i + '" aria-label="음성메시지 재생">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>' +
-          '<div class="wave" id="wave' + i + '">' + bars + '</div><span class="len">' + esc(m.voice.len) + '</span></div>' +
-          '<div class="transcript" id="tr' + i + '">' + esc(m.voice.text) + '</div></div>' +
-          '<div class="voice-meta">음성메시지 · 재생 기록 ' + m.voice.plays + '회</div>';
-      } else if (m.photo) {
-        inner = '<button class="photo-bubble tap ' + esc(m.photo) + '" type="button" data-toast="강아현 님이 보낸 야식 사진"><span class="tag">야식</span></button>';
-      }
-      var showWho = !m.me && lastFrom !== m.from;
-      if (m.me) {
-        h += '<div class="msg me"><div class="col">' + inner + '</div></div>';
-      } else {
-        var av = showWho ? '<span class="av' + (key === "jax" ? " dog" : "") + '">' + esc(m.from.charAt(0)) + '</span>' : '<span class="av" style="visibility:hidden"></span>';
-        h += '<div class="msg">' + av + '<div class="col">' + (showWho ? '<div class="who">' + esc(m.from) + '</div>' : "") + inner + '</div></div>';
-      }
-      lastFrom = m.me ? null : m.from;
+    r.days.forEach(function (day) {
+      h += '<div class="day">' + esc(day.label) + '</div>';
+      var lastWho = null;
+      day.msgs.forEach(function (m) {
+        if (m.kind === "sys") {
+          var missed = /부재중/.test(m.label);
+          h += '<div class="sys">' + (missed ? "☎︎ " : "📞 ") + esc(m.text || m.label) + ' · ' + esc(m.t) + '</div>';
+          lastWho = null;
+          return;
+        }
+        if (m.kind === "alert") {
+          var parts = m.parts || [];
+          var body = parts.length > 2 ? parts.slice(1, -1) : parts.slice(1);
+          var btn = parts.length > 2 ? parts[parts.length - 1] : "";
+          var card = '<div class="alert-card"><div class="ac-title">' + esc(parts[0] || "") + '</div>' +
+            (body.length ? '<div class="ac-body">' + body.map(esc).join("<br>") + '</div>' : "") +
+            (btn ? '<button class="ac-btn tap" type="button" data-toast="‘' + esc(btn) + '’ — 오프라인 열람 모드에서는 열 수 없습니다.">' + esc(btn) + '</button>' : "") + '</div>';
+          var showA = lastWho !== r.name;
+          h += '<div class="msg">' + (showA ? avatarFor(r.name, null, "av") : '<span class="av" style="visibility:hidden"></span>') +
+            '<div class="col">' + (showA ? '<div class="who">' + esc(r.name) + '</div>' : "") + card + '</div><span class="time">' + esc(m.t) + '</span></div>';
+          lastWho = r.name;
+          return;
+        }
+        var mine = m.who === "린쉬한" || m.who === "나";
+        var inner;
+        if (m.kind === "photo") inner = '<button class="photo-card tap" type="button" data-toast="사진 · ' + esc(m.text) + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>' + esc(m.text) + '</span></button>';
+        else if (m.kind === "emoji") inner = '<div class="emo"><span class="emo-ico" aria-hidden="true">' + emoGlyph(m.text) + '</span><span class="emo-cap">' + esc(m.text) + '</span></div>';
+        else if (m.kind === "transfer") inner = '<div class="xfer"><span>송금</span><b>' + esc(m.text) + '</b><span>' + (mine ? "보냄" : "받음") + '</span></div>';
+        else inner = '<div class="bubble">' + fmtText(m.text) + '</div>';
+        var tm = '<span class="time">' + (m.unread ? '<b class="unread">1</b>' : "") + esc(m.t) + '</span>';
+        if (mine) {
+          h += '<div class="msg me">' + tm + '<div class="col">' + inner + '</div></div>';
+          lastWho = null;
+        } else {
+          var fkey = r.type === "dm" ? r.friend : DISP2KEY[m.who];
+          var showWho = lastWho !== m.who;
+          h += '<div class="msg">' + (showWho ? avatarFor(m.who, fkey, "av") : '<span class="av" style="visibility:hidden"></span>') +
+            '<div class="col">' + (showWho ? '<div class="who">' + esc(m.who) + '</div>' : "") + inner + '</div>' + tm + '</div>';
+          lastWho = m.who;
+        }
+      });
     });
-    var body = $("chatBody");
-    body.innerHTML = h;
-    setTimeout(function () { body.scrollTop = body.scrollHeight; }, 30);
+    var bodyEl = $("chatBody");
+    bodyEl.innerHTML = h;
+    setTimeout(function () { bodyEl.scrollTop = bodyEl.scrollHeight; }, 30);
+  };
+
+  R.friend = function (key) {
+    var f = FRIENDS[key] || MSG.me;
+    var room = roomFor(f.key);
+    var sub = f.key === "me" ? "내 프로필" : f.key === "partner" ? f.real + " · 즐겨찾기" : f.real + " · " + f.rel;
+    var h = '<div class="fp">' + avatarFor(f.display, f.key, "big-avatar") +
+      '<div class="fp-name">' + esc(f.display) + '</div><div class="fp-sub">' + esc(sub) + '</div>' +
+      '<div class="fp-status">' + (f.status ? esc(f.status) : '<span class="muted">상태메시지 없음</span>') + '</div>' +
+      (f.music ? '<div class="fp-music"><span class="music-chip">♪ ' + esc(f.music) + '</span></div>' : "") + '</div>';
+    if (f.key === "partner" || f.key === "me") h += '<div class="card" style="margin-top:16px"><div class="kv"><b>시작일</b><span>' + esc(MSG.start) + '</span></div></div>';
+    h += '<div class="btn-row">' +
+      (room ? '<button class="btn red tap" style="background:var(--point);border-color:var(--point)" type="button" data-chat="' + room + '">' + (f.key === "me" ? "나와의 채팅" : "1:1 채팅") + '</button>'
+            : '<button class="btn tap" type="button" data-toast="이 친구와의 1:1 대화 기록이 없습니다.">1:1 채팅</button>') +
+      (f.key === "me" ? "" : '<button class="btn tap" type="button" data-toast="보안 단말기 열람 모드 — 발신할 수 없습니다.">통화</button>') + '</div>';
+    $("friendBody").innerHTML = h;
   };
 
   var galleryTab = "roll";
@@ -1605,7 +1721,7 @@
 
   /* ================= 이벤트 (위임) ================= */
   document.addEventListener("click", function (e) {
-    var el = e.target.closest("[data-act],[data-open],[data-key],[data-folder],[data-app],[data-call],[data-chat],[data-photo],[data-gtab],[data-memo],[data-search],[data-bookmark],[data-alarm],[data-page-go],[data-toast],[data-gallery-back]");
+    var el = e.target.closest("[data-act],[data-open],[data-key],[data-folder],[data-app],[data-call],[data-chat],[data-photo],[data-gtab],[data-memo],[data-search],[data-bookmark],[data-alarm],[data-page-go],[data-toast],[data-gallery-back],[data-mtab],[data-friend]");
     if (!el) return;
     var d = el.dataset;
 
@@ -1653,6 +1769,8 @@
       if (a) { a.on = !a.on; R.alarm(); toast(a.t + " " + a.label + " 알람을 " + (a.on ? "켰습니다." : "껐습니다.")); }
       return;
     }
+    if (d.mtab) { msgTab = d.mtab; R.messenger(); $("chatList").scrollTop = 0; return; }
+    if (d.friend) { openScreen("friend", d.friend); return; }
     if (d.toast) { toast(d.toast); return; }
   });
 
